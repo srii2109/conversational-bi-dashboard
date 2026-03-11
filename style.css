@@ -1,0 +1,529 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+
+/* Global Styles */
+* {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.stApp {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecf5 100%);
+    background-attachment: fixed;
+}
+
+/* Main Header - Light Version */
+.main-header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 20px;
+    margin: 1rem 0 2rem 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    animation: slideDown 0.5s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-header h1 {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.main-header p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Chat Messages */
+.chat-message {
+    padding: 1.2rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    animation: fadeIn 0.5s ease-out;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    margin-left: 2rem;
+    border-bottom-right-radius: 5px;
+}
+
+.user-message strong {
+    color: white;
+    opacity: 0.9;
+}
+
+.assistant-message {
+    background: white;
+    color: #2c3e50;
+    border: 1px solid #e2e8f0;
+    margin-right: 2rem;
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.assistant-message strong {
+    color: #3498db;
+}
+
+/* Metric Cards - Enhanced Visibility */
+.metric-card {
+    background: white;
+    padding: 1.8rem 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(52, 152, 219, 0.15);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.15);
+    border-color: rgba(52, 152, 219, 0.3);
+}
+
+.metric-card:hover::before {
+    transform: scaleX(1);
+}
+
+.metric-card .metric-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+    -webkit-text-fill-color: transparent;
+}
+
+.metric-card .metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0.3rem 0;
+    line-height: 1.2;
+}
+
+.metric-card .metric-label {
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+/* Insight Cards */
+.insight-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid #3498db;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    color: #2c3e50;
+}
+
+.insight-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+    background: white;
+}
+
+.insight-card strong {
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+/* Suggested Queries */
+.suggested-query {
+    background: white;
+    padding: 0.8rem 1rem;
+    border-radius: 30px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin: 0.2rem;
+    font-size: 0.9rem;
+    animation: fadeIn 0.5s ease-out;
+    color: #4a5568;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.suggested-query:hover {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* Upload Area */
+.upload-area {
+    border: 3px dashed #cbd5e1;
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+    background: white;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.2);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+    }
+}
+
+.upload-area:hover {
+    border-color: #3498db;
+    background: #f8fafc;
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(52, 152, 219, 0.1);
+}
+
+.upload-area i {
+    font-size: 4rem;
+    background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.upload-area h3 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin: 1rem 0;
+}
+
+.upload-area p {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* Chart Container */
+.chart-container {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    margin: 1.5rem 0;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    box-shadow: 0 15px 35px rgba(52, 152, 219, 0.1);
+    border-color: #3498db;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: white;
+    padding: 0.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px;
+    padding: 10px 20px;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #3498db;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+    color: white !important;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* Input Fields */
+.stTextInput > div > div > input {
+    border-radius: 30px;
+    border: 2px solid #e2e8f0;
+    padding: 0.75rem 1.2rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.stTextInput > div > div > input::placeholder {
+    color: #94a3b8;
+}
+
+/* Select Boxes */
+.stSelectbox > div > div {
+    border-radius: 30px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    color: #2c3e50;
+}
+
+.stSelectbox > div > div:hover {
+    border-color: #3498db;
+}
+
+/* Metric Labels in Columns */
+div[data-testid="stMetricValue"] {
+    color: #2c3e50 !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #64748b !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* DataFrames */
+.stDataFrame {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    padding: 0.5rem;
+}
+
+.stDataFrame [data-testid="StyledDataFrameDataCell"] {
+    color: #2c3e50 !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #2c3e50;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Sidebar */
+.css-1d391kg, .css-163ttbj, [data-testid="stSidebar"] {
+    background: white;
+    border-right: 1px solid #e2e8f0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
+
+/* Success/Error Messages */
+.stAlert {
+    border-radius: 12px;
+    border-left: 4px solid;
+    animation: slideIn 0.3s ease-out;
+    background: white !important;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-radius: 50%;
+    border-top-color: #3498db;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .main-header p {
+        font-size: 0.9rem;
+    }
+    
+    .user-message, .assistant-message {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+    }
+    
+    .metric-card {
+        margin-bottom: 1rem;
+    }
+    
+    .metric-card .metric-value {
+        font-size: 2rem;
+    }
+}
+
+/* Additional visibility improvements for metric values */
+.st-emotion-cache-1wivap2 {
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+}
+
+/* Make sure all text is visible */
+p, span, div {
+    color: #2c3e50;
+}
+
+/* Expander styling */
+.streamlit-expanderHeader {
+    background: white !important;
+    color: #2c3e50 !important;
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    font-weight: 500 !important;
+}
+
+.streamlit-expanderHeader:hover {
+    background: #f8fafc !important;
+    border-color: #3498db !important;
+}
+
+/* Checkbox styling */
+.stCheckbox {
+    color: #2c3e50 !important;
+}
+
+/* Radio buttons */
+.stRadio > div {
+    color: #2c3e50 !important;
+}
+
+/* File uploader */
+.stFileUploader {
+    background: white !important;
+    border: 2px dashed #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 1rem !important;
+}
+
+.stFileUploader:hover {
+    border-color: #3498db !important;
+}
+
+/* Progress bar */
+.stProgress > div > div {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+}
